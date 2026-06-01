@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #e4e2dd; 
+    color: #2b2b2b;
+}
+
+.desk {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+
+/* --- Calculator Styles --- */
+.calculator {
+    background-color: #2b2b2b; 
+    border-radius: 12px; 
+    width: 360px;
+    padding: 30px;
+    border: 1px solid #1a1a1a;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.1); 
+}
+
+.display {
+    position: relative; /* Allows absolute positioning for the M indicator */
+    text-align: right;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    word-wrap: break-word;
+    word-break: break-all;
+    height: 100px;
+    padding: 20px;
+    background-color: #93a691; 
+    border-radius: 8px;
+    border: 2px solid #1a1a1a;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.memory-indicator {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 0.85rem;
+    color: #1a241a; 
+    font-weight: 700;
+}
+
+.previous-operand { 
+    color: #3b4d3b; 
+    font-size: 1.1rem; 
+    min-height: 1.5rem; 
+    font-weight: 500;
+}
+
+.current-operand { 
+    color: #1a241a; 
+    font-size: 3rem; 
+    font-weight: 600; 
+    letter-spacing: -1px; 
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 60px; 
+    gap: 15px; 
+}
+
+.btn {
+    background-color: #3a3a3a; 
+    color: #f2f2f2;
+    font-size: 1.3rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 40px; 
+    border: none;
+    box-shadow: 0 4px 0 #1a1a1a, 0 5px 10px rgba(0,0,0,0.3); 
+    transition: all 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn:hover { background-color: #4a4a4a; }
+.btn:active {
+    transform: translateY(4px); 
+    box-shadow: 0 0px 0 #1a1a1a, 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* --- Vintage Color Accents --- */
+
+/* Memory Buttons: Muted Slate */
+.memory { 
+    background-color: #4a555c; 
+    box-shadow: 0 4px 0 #2a3338, 0 5px 10px rgba(0,0,0,0.3);
+}
+.memory:hover { background-color: #5b6870; }
+.memory:active { box-shadow: 0 0px 0 #2a3338, 0 2px 4px rgba(0,0,0,0.3); }
+
+/* Advanced functions: Slightly lighter gray */
+.advanced { 
+    background-color: #555555; 
+    box-shadow: 0 4px 0 #2a2a2a, 0 5px 10px rgba(0,0,0,0.3);
+}
+.advanced:hover { background-color: #666666; }
+.advanced:active { box-shadow: 0 0px 0 #2a2a2a, 0 2px 4px rgba(0,0,0,0.3); }
+
+/* Operators: Classic Olive/Brown */
+.operator { 
+    background-color: #60584b; 
+    box-shadow: 0 4px 0 #3a332a, 0 5px 10px rgba(0,0,0,0.3);
+}
+.operator:hover { background-color: #736b5d; }
+.operator:active { box-shadow: 0 0px 0 #3a332a, 0 2px 4px rgba(0,0,0,0.3); }
+
+/* Clear: Vintage Brick Red */
+.clear { 
+    background-color: #8b0000; 
+    box-shadow: 0 4px 0 #4a0000, 0 5px 10px rgba(0,0,0,0.3);
+}
+.clear:hover { background-color: #a30000; }
+.clear:active { box-shadow: 0 0px 0 #4a0000, 0 2px 4px rgba(0,0,0,0.3); }
+
+/* Action Buttons */
+.action {
+    background-color: #60584b; 
+    box-shadow: 0 4px 0 #3a332a, 0 5px 10px rgba(0,0,0,0.3);
+}
+.action:hover { background-color: #736b5d; }
+.action:active { box-shadow: 0 0px 0 #3a332a, 0 2px 4px rgba(0,0,0,0.3); }
+
+/* Equals: Signature Burnt Orange */
+.equal { 
+    background-color: #d35400; 
+    box-shadow: 0 4px 0 #8e3800, 0 5px 10px rgba(0,0,0,0.3);
+}
+.equal:hover { background-color: #e66000; }
+.equal:active { box-shadow: 0 0px 0 #8e3800, 0 2px 4px rgba(0,0,0,0.3); }
+
+.span-two { grid-column: span 2; border-radius: 40px; }
+.span-two-vert { grid-row: span 2; border-radius: 40px; }
+
+
+/* --- History Sidebar Styles --- */
+.history-sidebar {
+    background-color: #2b2b2b; 
+    border-radius: 12px;
+    width: 320px;
+    height: 680px; /* Taller to match the new 7-row calculator */
+    padding: 25px;
+    border: 1px solid #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #1a1a1a;
+}
+
+.history-header h2 {
+    font-size: 1.1rem;
+    color: #f2f2f2;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.btn-small {
+    background-color: #3a3a3a;
+    color: #f2f2f2;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 20px;
+    padding: 6px 14px;
+    border: none;
+    box-shadow: 0 2px 0 #1a1a1a;
+    transition: all 0.1s ease;
+}
+
+.btn-small:hover { background-color: #8b0000; } 
+.btn-small:active {
+    transform: translateY(2px);
+    box-shadow: 0 0px 0 #1a1a1a;
+}
+
+.history-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-right: 10px;
+}
+
+.history-list::-webkit-scrollbar { width: 6px; }
+.history-list::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 10px; }
+.history-list::-webkit-scrollbar-thumb { background: #555; border-radius: 10px; }
+
+.history-item {
+    background-color: #3a3a3a;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #d35400; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.history-equation { 
+    font-size: 0.9rem; 
+    color: #a0a0a0; 
+    margin-bottom: 5px; 
+}
+
+.history-result { 
+    font-size: 1.4rem; 
+    color: #f2f2f2; 
+    font-weight: 600; 
+}

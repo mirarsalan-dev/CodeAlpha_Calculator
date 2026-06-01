@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Braun Calculator with Memory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="desk">
+        <div class="calculator-wrapper">
+            <div class="calculator">
+                <div class="display">
+                    <div class="memory-indicator" id="memory-indicator"></div>
+                    <div class="previous-operand" id="previous-operand"></div>
+                    <div class="current-operand" id="current-operand">0</div>
+                </div>
+                <div class="buttons">
+                    <button class="btn memory" data-memory="mc">MC</button>
+                    <button class="btn memory" data-memory="mr">MR</button>
+                    <button class="btn memory" data-memory="m+">M+</button>
+                    <button class="btn memory" data-memory="m-">M-</button>
+
+                    <button class="btn advanced action" data-action="square">x²</button>
+                    <button class="btn advanced action" data-action="sqrt">√</button>
+                    <button class="btn advanced action" data-action="del">DEL</button>
+                    <button class="btn advanced operator" data-operator="^">xʸ</button>
+
+                    <button class="btn clear" id="clear">C</button>
+                    <button class="btn action" data-action="sign">±</button>
+                    <button class="btn action" data-action="percent">%</button>
+                    <button class="btn operator" data-operator="/">÷</button>
+                    
+                    <button class="btn number">7</button>
+                    <button class="btn number">8</button>
+                    <button class="btn number">9</button>
+                    <button class="btn operator" data-operator="*">×</button>
+                    
+                    <button class="btn number">4</button>
+                    <button class="btn number">5</button>
+                    <button class="btn number">6</button>
+                    <button class="btn operator" data-operator="-">−</button>
+                    
+                    <button class="btn number">1</button>
+                    <button class="btn number">2</button>
+                    <button class="btn number">3</button>
+                    <button class="btn operator" data-operator="+">+</button>
+                    
+                    <button class="btn number span-two" id="zero">0</button>
+                    <button class="btn number" id="decimal">.</button>
+                    <button class="btn equal" id="equals">=</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-sidebar">
+            <div class="history-header">
+                <h2>History Log</h2>
+                <button id="clear-history" class="btn-small">Trash</button>
+            </div>
+            <div class="history-list" id="history-list">
+                </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
